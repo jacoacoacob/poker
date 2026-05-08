@@ -1,13 +1,7 @@
 use crate::{
     card::{Card, CardGroup},
-    deck::Deck,
+    deck::Deck, player::Player,
 };
-
-#[derive(Debug)]
-pub struct Player {
-    pub name: String,
-    pub hand: CardGroup,
-}
 
 #[derive(Debug)]
 pub struct Table {
@@ -37,7 +31,7 @@ impl TableBuilder {
                 .iter()
                 .map(|name| Player {
                     name: name.to_string(),
-                    hand: CardGroup::default(),
+                    cards: CardGroup::default(),
                 })
                 .collect(),
         };
@@ -45,7 +39,7 @@ impl TableBuilder {
         for _ in 0..2 {
             for player in &mut table.players {
                 let card = table.deck.take_top_card().expect("take top card");
-                player.hand.add(card);
+                player.cards.add(card);
             }
         }
 

@@ -1,6 +1,8 @@
 mod card;
 mod deck;
+mod hand;
 mod naive_random;
+mod player;
 mod stats;
 mod table;
 mod user_input;
@@ -14,7 +16,7 @@ fn main() {
         .player("you")
         .deal();
 
-    println!("\nYour Hand\n{}\n", table.player("you").hand);
+    println!("\nYour Cards\n{}\n", table.player("you").cards);
 
     Prompt::pause();
 
@@ -39,6 +41,6 @@ fn main() {
     println!("And here are the hands");
 
     for player in &table.players {
-        println!("\n{}\n{}", player.name, player.hand);
+        println!("\n{}\n{}", player.name, player.cards);
     }
 }

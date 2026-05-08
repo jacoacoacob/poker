@@ -1,23 +1,11 @@
 use std::fmt::Display;
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum CardSuit {
     Clubs,
     Diamonds,
     Hearts,
     Spades,
-}
-
-// implementing From<T> so I don't have to clone
-impl From<&CardSuit> for CardSuit {
-    fn from(value: &CardSuit) -> Self {
-        match value {
-            Self::Clubs => Self::Clubs,
-            Self::Diamonds => Self::Diamonds,
-            Self::Hearts => Self::Hearts,
-            Self::Spades => Self::Spades,
-        }
-    }
 }
 
 impl Display for CardSuit {
@@ -64,7 +52,7 @@ pub const CARD_SUITS: &[CardSuit] = &[
     CardSuit::Spades,
 ];
 
-#[derive(Debug, PartialEq, PartialOrd)]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
 pub enum CardValue {
     Two = 1,
     Three = 2,
@@ -79,27 +67,6 @@ pub enum CardValue {
     Queen = 11,
     King = 12,
     Ace = 13,
-}
-
-// implementing From<T> so I don't have to clone
-impl From<&CardValue> for CardValue {
-    fn from(value: &CardValue) -> Self {
-        match value {
-            Self::Ace => Self::Ace,
-            Self::King => Self::King,
-            Self::Queen => Self::Queen,
-            Self::Jack => Self::Jack,
-            Self::Ten => Self::Ten,
-            Self::Nine => Self::Nine,
-            Self::Eight => Self::Eight,
-            Self::Seven => Self::Seven,
-            Self::Six => Self::Six,
-            Self::Five => Self::Five,
-            Self::Four => Self::Four,
-            Self::Three => Self::Three,
-            Self::Two => Self::Two,
-        }
-    }
 }
 
 impl Display for CardValue {
@@ -140,19 +107,10 @@ pub const CARD_VALUES: &[CardValue] = &[
     CardValue::Two,
 ];
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Card {
     pub suit: CardSuit,
     pub value: CardValue,
-}
-
-impl From<&Card> for Card {
-    fn from(value: &Card) -> Self {
-        Card {
-            suit: CardSuit::from(&value.suit),
-            value: CardValue::from(&value.value),
-        }
-    }
 }
 
 impl Display for Card {
@@ -162,7 +120,7 @@ impl Display for Card {
     }
 }
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct CardGroup {
     pub cards: Vec<Card>,
 }
@@ -173,20 +131,11 @@ impl CardGroup {
     }
 }
 
-impl From<&CardGroup> for CardGroup {
-    fn from(value: &CardGroup) -> Self {
-        CardGroup::from_iter(value.cards.iter())
-    }
-}
-
 impl<'a> FromIterator<&'a Card> for CardGroup {
     fn from_iter<T: IntoIterator<Item = &'a Card>>(iter: T) -> Self {
         let cards = iter
             .into_iter()
-            .map(|card| Card {
-                suit: CardSuit::from(&card.suit),
-                value: CardValue::from(&card.value),
-            })
+            .map(|card| card.clone())
             .collect();
 
         Self { cards }

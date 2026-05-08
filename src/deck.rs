@@ -15,8 +15,8 @@ impl Deck {
         for suit in CARD_SUITS {
             for value in CARD_VALUES {
                 cards.push(Card {
-                    suit: CardSuit::from(suit),
-                    value: CardValue::from(value),
+                    suit: suit.clone(),
+                    value: value.clone(),
                 });
             }
         }
@@ -29,7 +29,7 @@ impl Deck {
                 .map(|card| {
                     let random = naive_random();
 
-                    (random.total_cmp(&sort_threshold), Card::from(card))
+                    (random.total_cmp(&sort_threshold), card.clone())
                 })
                 .collect()
         };
@@ -42,7 +42,7 @@ impl Deck {
                 .map(|(_, card)| {
                     let random = naive_random();
 
-                    (random.total_cmp(&sort_threshold), Card::from(card))
+                    (random.total_cmp(&sort_threshold), card.clone())
                 })
                 .collect();
 
@@ -52,7 +52,7 @@ impl Deck {
         Deck {
             cards: weighted_cards
                 .iter()
-                .map(|(_, card)| Card::from(card))
+                .map(|(_, card)| card.clone())
                 .collect(),
         }
     }
